@@ -20,9 +20,12 @@ interface EnvConfig {
 
 function getEnv(): EnvConfig {
   const required = [
-    'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD',
     'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'
   ];
+
+  if (!process.env.DATABASE_URL) {
+    required.push('DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD');
+  }
 
   for (const key of required) {
     if (!process.env[key]) {
